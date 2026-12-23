@@ -21,6 +21,7 @@ def test_atender_siguiente(cola):
     cola.agregar_ticket("T-02", "alta")
     assert cola.atender_siguiente() == "T-02"
     assert cola.atender_siguiente() == "T-01"
+    assert cola.pendientes() == 0
 
 def test_codigo_invalido_lanza_error(cola):
     with pytest.raises(ValueError):
@@ -31,4 +32,3 @@ def test_codigo_invalido_lanza_error(cola):
 def test_atender_cola_vacia_lanza_error(cola):
     with pytest.raises(IndexError):
         cola.atender_siguiente()
-        
